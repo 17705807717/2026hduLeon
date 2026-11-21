@@ -1540,17 +1540,17 @@
           <i class="geo-line"></i>
           <div class="geo-node">
             <i class="geo-dot to"></i>
-            <span><b>杭州电子科技大学</b><small>下沙校区 · 2 号大街</small></span>
+            <span><b>杭州电子科技大学</b><small>绍兴校区 · 银洲路 8 号</small></span>
             <em class="geo-distance" id="geoDistance">—</em>
           </div>
         </div>
-        <p class="geo-desc" id="geoDesc">开启实时定位，用来计算你与杭电下沙校区的距离和方向，并给出到校导航。位置只在本机计算，不会上传。</p>
+        <p class="geo-desc" id="geoDesc">开启实时定位，用来计算你与杭州电子科技大学绍兴校区的距离和方向，并给出到校导航。位置只在本机计算，不会上传。</p>
         <div class="geo-actions" id="geoActions">
           <button class="geo-allow ripple-host" id="geoAllow" type="button">开启定位</button>
           <button class="geo-later ripple-host" id="geoLater" type="button">稍后</button>
         </div>
         <p class="geo-status" id="geoStatus" aria-live="polite"></p>
-        <a class="geo-nav ripple-host" id="geoNav" href="https://uri.amap.com/marker?position=120.3516,30.2918&amp;name=%E6%9D%AD%E5%B7%9E%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6&amp;coordinate=gaode&amp;callnative=1" target="_blank" rel="noopener noreferrer" hidden>
+        <a class="geo-nav ripple-host" id="geoNav" href="https://uri.amap.com/marker?position=120.663187,29.999171&amp;name=%E6%9D%AD%E5%B7%9E%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E7%BB%8D%E5%85%B4%E6%A0%A1%E5%8C%BA&amp;coordinate=gaode&amp;callnative=1" target="_blank" rel="noopener noreferrer" hidden>
           <!-- icon: Lucide navigation (ISC) -->
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 22 2l-9 19-2-8-8-2z"/></svg>
           打开导航<small>高德地图</small>
@@ -2214,7 +2214,7 @@
 
 
   /* --------------------- 实时定位 · 导航 --------------------- */
-  var HDU = { lat: 30.2918, lng: 120.3516, name: '杭州电子科技大学（下沙校区）' };
+  var HDU = { lat: 30.001746, lng: 120.659055, name: '杭州电子科技大学绍兴校区', navLat: 29.999171, navLng: 120.663187 };
   var geoWrap = document.getElementById('geo');
   var geoBtn = document.getElementById('geoBtn');
   var geoPanel = document.getElementById('geoPanel');
@@ -2313,7 +2313,7 @@
       geoFrom.textContent = '已定位（仅本机）';
       geoDistance.textContent = kmText;
       geoLabel.textContent = kmText;
-      geoNav.href = 'https://uri.amap.com/marker?position=120.3516,30.2918&name=' + encodeURIComponent(HDU.name) + '&coordinate=gaode&callnative=1';
+      geoNav.href = 'https://uri.amap.com/marker?position=' + (HDU.navLng || HDU.lng) + ',' + (HDU.navLat || HDU.lat) + '&name=' + encodeURIComponent(HDU.name) + '&coordinate=gaode&callnative=1';
       setGeoState('found', '已定位 · 距' + HDU.name + '约 <b>' + kmText + '</b>（' + dir + '方向）<br><small>位置仅在本机计算，不会上传。</small>');
       geoOpen = true;
       geoWrap.classList.add('is-open');
