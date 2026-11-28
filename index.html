@@ -1604,22 +1604,12 @@
   .pka-course span { display: none }
 }
 </style>
-<style id=pka-font>
-  /* 排得开统一为站内中宋（CampusSerif / STZhongsong 子集） */
-  #schApp, #schApp .pka, #schApp .sch-app-scroll, #schApp .sch-app-body,
-  #schApp .pka button, #schApp .pka input, #schApp .pka select, #schApp .pka textarea,
-  #schApp .pka .pka-title, #schApp .pka h3, #schApp .pka h4,
-  #schApp .pka .pka-save, #schApp .pka .pka-sub, #schApp .pka .pka-card-sub,
-  #schApp .pka-chip, #schApp .pka-btn, #schApp .pka-stat b, #schApp .pka-stat span,
-  #schApp .pka-item b, #schApp .pka-item span, #schApp .pka-dt-cell,
-  #schApp .pka-course b, #schApp .pka-course span, #schApp .pka-dialog,
-  #schApp .pka-dialog h4, #schApp .pka-dialog label, #schApp .pka-dialog input,
-  #schApp .pka-dialog select, #schApp .pka-dialog textarea, #schApp .pka-onboard,
-  #schApp .pka-swatch { font-family: var(--serif) !important; }
-  #schApp .pka .pka-course b, #schApp .pka .pka-item-main b { font-weight: 600; }
-  #schApp .pka .pka-title, #schApp .pka-dialog h4 { letter-spacing: .06em; }
-  #schApp .pka .pka-sub, #schApp .pka .pka-card-sub, #schApp .pka .pka-save,
-  #schApp .pka .pka-dt-time, #schApp .pka .pka-dt-head span, #schApp .pka .pka-course span { letter-spacing: .02em; }
+
+<style id=pka-font2>
+  /* 排得开：全量统一为站内中宋（CampusSerif），兜底 STZhongsong / Songti SC / SimSun */
+  #schApp, #schApp * {
+    font-family: 'CampusSerif', 'STZhongsong', 'STSong', 'Songti SC', 'SimSun', 'Noto Serif SC', serif !important;
+  }
 </style>
 </head>
 <body id="top">
