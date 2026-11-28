@@ -61585,7 +61585,7 @@ void main() {
 	window.addEventListener('resize', () => {
 	  camera.aspect = window.innerWidth / window.innerHeight;
 	  camera.updateProjectionMatrix();
-	  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, LOW_POWER ? 1.6 : 1.8, EMBEDDED ? 1.8 : 99));
+	  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, Math.min(window.devicePixelRatio || 1, 2)));
 	  renderer.setSize(window.innerWidth, window.innerHeight);
 	});
 
