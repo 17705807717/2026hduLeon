@@ -60839,7 +60839,7 @@ void main() {
 	scene.background = new Color(0xe9e9e4);
 	scene.fog = new Fog(0xe9e9e4, 1500, 3400);
 
-	const camera = new PerspectiveCamera(42, window.innerWidth / window.innerHeight, 12, 40000);
+	const camera = new PerspectiveCamera(42, window.innerWidth / window.innerHeight, 12, 4500);
 	const HOME = { pos: new Vector3(-1010, 600, 300), target: new Vector3(CAMPUS_CENTER[0], 6, CAMPUS_CENTER[1] - 24) };
 	camera.position.copy(HOME.pos).multiplyScalar(1.04);
 	camera.position.y += 90;
@@ -60915,8 +60915,6 @@ void main() {
 	  }),
 	);
 	sky.renderOrder = -10;
-	// 天空穹顶放大：相机永远在球体内部，避免出现大球边缘（此前像蓝色球体）
-	sky.scale.setScalar(8);
 	scene.add(sky);
 
 	// ---------------------------------------------------------------- world
@@ -61527,6 +61525,7 @@ void main() {
 	      const prevPixelRatio = renderer.getPixelRatio();
 	      renderer.setPixelRatio(1);
 	      renderer.setSize(W, H, false);
+	  sky.position.copy(camera.position);
 	      renderer.render(scene, cam);
 	      renderer.setPixelRatio(prevPixelRatio);
 	      const data = renderer.domElement.toDataURL('image/png');
