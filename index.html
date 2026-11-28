@@ -3820,7 +3820,12 @@ window.__hero = {
     overlay.classList.add('is-loaded');
     setTimeout(syncView, 700);
   });
-  if (nav) nav.addEventListener('click', function (e) { e.preventDefault(); openMap(); });
+  var MOBILE_MAP = (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || window.innerWidth < 1100 || /iPhone|iPad|Android|Mobile/i.test(navigator.userAgent);
+  if (nav) nav.addEventListener('click', function (e) {
+    e.preventDefault();
+    if (MOBILE_MAP) { location.href = 'campus3d.html?from=home'; return; }
+    openMap();
+  });
   if (back) back.addEventListener('click', closeMap);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen) closeMap(); });
   window.addEventListener('hashchange', function () { if (location.hash === '#campus3d') openMap(); else if (isOpen) closeMap(); });
