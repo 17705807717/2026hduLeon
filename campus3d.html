@@ -59603,7 +59603,7 @@ void main() {
 	  // 桥墩（拱脚 + 中间）
 	  for (const px of [-span * 0.34, 0, span * 0.34]) {
 	    const pier = new Mesh(new BoxGeometry(2.6, 2.4, width * 0.9), M.concrete);
-	    pier.position.set(px, -0.55, 0);
+	    pier.position.set(px, -2.55, 0);  // 桥墩随桥体抬高同步下移，保持入水
 	    pier.castShadow = true;
 	    g.add(pier);
 	  }
@@ -59617,7 +59617,7 @@ void main() {
 	  board.position.set(span / 2 + 1.0, 2.9, 0);
 	  board.rotation.y = Math.PI / 2;
 	  g.add(board);
-	  g.position.set(x, 0, z);
+	  g.position.set(x, 2.2, z);  // 桥整体抬高：桥面离开水面（此前桥面几乎与水面齐平，看起来像泡在水里）
 	  g.userData.bridgeId = br.id;
 	  return g;
 	}
@@ -61585,7 +61585,7 @@ void main() {
 	window.addEventListener('resize', () => {
 	  camera.aspect = window.innerWidth / window.innerHeight;
 	  camera.updateProjectionMatrix();
-	  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, LOW_POWER ? 1 : 1.8, EMBEDDED ? 1.2 : 99));
+	  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, LOW_POWER ? 1.6 : 1.8, EMBEDDED ? 1.8 : 99));
 	  renderer.setSize(window.innerWidth, window.innerHeight);
 	});
 
@@ -61601,6 +61601,6 @@ void main() {
 })();
 
 </script>
-<style id="c3d-home-back">\n.c3d-home-back{position:fixed;left:14px;top:14px;z-index:9999;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;background:rgba(58,46,32,.78);color:#fff8ec;font-size:13px;text-decoration:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}\n</style>\n<a class="c3d-home-back" href="index.html" id="c3dHomeBack">← 返回首页</a>\n</body>
+</body>
 </html>
 
