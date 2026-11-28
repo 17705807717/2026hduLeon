@@ -3823,7 +3823,7 @@ window.__hero = {
   var MOBILE_MAP = (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || window.innerWidth < 1100 || /iPhone|iPad|Android|Mobile/i.test(navigator.userAgent);
   if (nav) nav.addEventListener('click', function (e) {
     e.preventDefault();
-    if (MOBILE_MAP) { location.href = 'campus3d.html?from=home'; return; }
+    if (MOBILE_MAP) { location.href = 'campus3d.html?from=home&v=28'; return; }
     openMap();
   });
   if (back) back.addEventListener('click', closeMap);
